@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTBRT's Unli Rice - Free AI Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-bowl" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 10 L50 10 L45 24 L19 24 Z" fill="#FFB703"/>
+          <path d="M23 10 q9 -14 18 0" stroke="#FFB703" stroke-width="3" fill="none"/>
+          <circle cx="20" cy="18" r="2" fill="#FFF3C4"/>
+          <circle cx="25" cy="19" r="2" fill="#FFF3C4"/>
+          <circle cx="30" cy="18" r="2" fill="#FFF3C4"/>
+          <circle cx="35" cy="19" r="2" fill="#FFF3C4"/>
+          <circle cx="22" cy="23" r="2" fill="#FFF3C4"/>
+          <circle cx="38" cy="23" r="2" fill="#FFF3C4"/>
+          <circle cx="32" cy="42" r="7" fill="#F6D365"/>
+          <rect x="27" y="50" width="10" height="8" rx="3" fill="#FFB703"/>
+          <path d="M29 56 L20 18" stroke="#FFB703" stroke-width="4" stroke-linecap="round"/>
+          <rect x="28" y="6" width="8" height="6" rx="2" fill="#E67E22"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">RTBRT's <span class="accent">Unli Rice</span></div>
+        <div class="brand-tag">Free AI Video Studio | Walang bayad, walang limit</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="pill pill-free" id="licensePill" title="Wan2.2 is Apache 2.0 licensed">
+        <span class="dot"></span> 100% FREE | Apache 2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero card">
+      <div class="hero-copy">
+        <p class="eyebrow">Powered by your local Wan2.2 model</p>
+        <h1>Cook up videos.<br><span class="accent">Unli servings.</span></h1>
+        <p class="hero-sub">Text-to-video, photo-to-video, and video reference - running on <strong>your own machine</strong> with the <strong>Wan2.2 TI2V 5B</strong> model. No cloud bill. No credits. "Unli Rice" is just the sarcastic name - this is a general video studio.</p>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">$0</div><div class="stat-label">cost per video</div></div>
+          <div class="stat"><div class="stat-num">720p</div><div class="stat-label">HD output</div></div>
+          <div class="stat"><div class="stat-num">Local</div><div class="stat-label">private & offline</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="card studio">
+        <div class="card-head">
+          <h2><span class="step">1</span> Make your video</h2>
+          <p>Pick a mode, describe your vision, and hit generate.</p>
+        </div>
+
+        <div class="mode-tabs" id="modeTabs">
+          <button class="mode-tab active" data-mode="t2v">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16" stroke-width="2"/><path d="M4 12h10" stroke-width="2"/><path d="M4 17h7" stroke-width="2"/></svg>
+            Text to Video
+          </button>
+          <button class="mode-tab" data-mode="i2v">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+            Reference Photo
+          </button>
+          <button class="mode-tab" data-mode="v2v">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+            Reference Video
+          </button>
+        </div>
+
+        <div class="field">
+          <label for="prompt">Prompt <span class="muted">(what should happen?)</span></label>
+          <textarea id="prompt" rows="4" placeholder="Describe the video you want...">A neon-lit city street at night after rain, reflections shimmering on the pavement, slow cinematic dolly forward, soft fog, dramatic lighting, smooth motion, high detail</textarea>
+        </div>
+
+        <div class="ref-panel" id="refPhotoPanel">
+          <label for="refPhoto">Reference photo <span class="muted">(image-to-video)</span></label>
+          <div class="upload-row">
+            <input type="file" id="refPhoto" accept="image/*" />
+            <div class="upload-preview" id="photoPreview"><span>No photo selected</span></div>
+          </div>
+          <p class="hint">The model animates this photo based on your prompt (Wan2.2 TI2V image-to-video).</p>
+        </div>
+
+        <div class="ref-panel" id="refVideoPanel">
+          <label for="refVideo">Reference video <span class="muted">(motion/style guide)</span></label>
+          <div class="upload-row">
+            <input type="file" id="refVideo" accept="video/*" />
+            <div class="upload-preview" id="videoPreview"><span>No video selected</span></div>
+          </div>
+          <p class="hint">A guide frame is extracted from this video to condition generation (image-to-video with your prompt).</p>
+        </div>
+
+        <div class="settings-grid">
+          <div class="field">
+            <label>Orientation</label>
+            <div class="segmented" id="orientationSeg">
+              <button class="seg active" data-value="landscape"><span class="ori-icon landscape"></span> Landscape</button>
+              <button class="seg" data-value="portrait"><span class="ori-icon portrait"></span> Portrait</button>
+              <button class="seg" data-value="square"><span class="ori-icon square"></span> Square</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="quality">Quality</label>
+            <select id="quality">
+              <option value="470" selected>470p (Fast)</option>
+              <option value="720">720p (HD, recommended)</option>
+              <option value="1080">1080p (Max)</option>
+            </select>
+            <p class="hint" id="resHint">Output: 384 x 224 (landscape) - low-VRAM fast preview</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="modelSelect">Model</label>
+          <select id="modelSelect"></select>
+          <p class="hint">Available local diffusion models (GGUF).</p>
+        </div>
+
+        <div class="field">
+          <label for="duration">Length <span class="muted">(seconds @ 16fps)</span></label>
+          <input type="range" id="duration" min="0.5" max="30" step="0.1" value="1.0" />
+          <div class="range-readout"><span id="durationVal">1.0s</span> total</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-generate" id="generateBtn">Generate Video (Free)</button>
+          <span class="action-note" id="actionNote">Runs locally on your PC. No signup, no credits.</span>
+        </div>
+
+        <div class="output" id="outputArea">
+          <div class="generation-progress hidden" id="progressPanel">
+            <div class="progress-top">
+              <span id="progressStage">Warming up the renderer...</span>
+              <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <p class="progress-quote" id="progressQuote">Good things render to those who wait.</p>
+          </div>
+          <div class="preview-box" id="previewBox">
+            <video id="previewVideo" controls loop playsinline></video>
+            <a id="resultDownload" class="btn-small hidden" href="" download>Download .webm</a>
+            <div class="result-meta" id="resultMeta"></div>
+            <p class="preview-note" id="previewNote">Your generated video will appear here.</p>
+          </div>
+          <div class="output-empty hidden" id="outputEmpty">
+            <p>Your video will be served here. <strong>Unli rice, unli takes.</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <div class="card chat-card">
+          <div class="card-head">
+            <h2>AI Assistant (video generator assistant)</h2>
+            <p>Video generator assistant - turn a rough idea into a ready-to-render prompt.</p>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">
+              <div class="msg-avatar">AI</div>
+              <div class="msg-bubble">Kumusta! I'm your Unli Rice AI assistant. Give me a subject, mood, or style and I'll shape it into a video prompt. Try: <button class="chip" data-say="a cinematic drone shot over a foggy mountain forest at sunrise">foggy mountains</button> <button class="chip" data-say="a retro-futuristic city street at night, neon reflections, slow dolly forward">neon city</button></div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Describe your video idea..." />
+            <button class="btn-send" id="chatSend" aria-label="Send">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13" stroke-width="2"/><path d="M22 2l-7 20-4-9-9-4 20-7z" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <div class="chat-actions">
+            <button class="btn-small" id="usePromptBtn">Use last prompt</button>
+            <span class="muted small">Runs locally - no API key needed.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="card history-card" id="historyCard" hidden>
+      <div class="card-head">
+        <h2>Recent generations</h2>
+        <p>Your latest local renders.</p>
+      </div>
+      <ul class="history-list" id="historyList"></ul>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>RTBRT's Unli Rice - a local AI video studio. Model: <a href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener">Wan2.2 TI2V-5B</a> (Apache 2.0). Built for free, unlimited creation.</div>
+    <div class="muted small">Not affiliated with the Alibaba/Wan team. "Unli Rice" is a tongue-in-cheek brand name - not a food app. It means unlimited takes.</div>
+    <div>Developer: RTRBT STUDIOS</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
